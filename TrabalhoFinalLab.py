@@ -3,7 +3,7 @@ from tkinter import messagebox, filedialog
 import os
 import requests
 from io import BytesIO
-from PIL import Image, ImageTk, ImageFilter, ImageOps, ImageEnhance
+from PIL import Image, ImageTk, ImageFilter, ImageOps, ImageEnhance, ImageChops
 
 class Imagem:
     def __init__(self, fonte, tipo="local"):
@@ -89,7 +89,8 @@ class FiltroCartoon:
         edges = ImageOps.invert(edges)
         enhancer = ImageEnhance.Contrast(edges)
         edges = enhancer.enhance(8.0).convert("1")
-        return img_quantized.filter(ImageFilter.SMOOTH)
+        # Contornos pretos (0) sobre a imagem posterizada e suavizada
+        return ImageChops.multiply(img_quantized.filter(ImageFilter.SMOOTH), edges.convert("RGB"))
 
 class Principal:
     def __init__(self, root):

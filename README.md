@@ -16,7 +16,7 @@ Trabalho final de **Laboratório de Programação** (Ciência da Computação, U
 | Negativo | `ImageOps.invert` |
 | Desfoque | `GaussianBlur(radius=5)` |
 | Contorno | `ImageFilter.CONTOUR` |
-| Cartoon | Posterização + suavização |
+| Cartoon | Posterização + suavização, com contornos pretos detectados por `FIND_EDGES` |
 
 ## Arquitetura
 
